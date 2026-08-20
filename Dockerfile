@@ -28,4 +28,10 @@ RUN install-php-extensions redis
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
+ARG WWWUSER=1000
+ARG WWWGROUP=1000
+RUN usermod -u ${WWWUSER} www-data && groupmod -g ${WWWGROUP} www-data
+
 WORKDIR /var/www/html
+
+USER www-data
